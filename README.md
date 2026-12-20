@@ -2,9 +2,7 @@
 
 ## 📌 Kurzfassung
 
-In unserem Projekt erweitern wir einen Rasenmähroboter, damit dieser nicht nur den Rasen selbstständig mäht, sondern zusätzlich auch die Bewässerung bzw. Düngung des Gartens übernehmen kann.
-
-Dadurch soll weniger manueller Aufwand entstehen. Der Roboter soll mithilfe verschiedener Sensoren die Umgebung erkennen. Dazu ist der Aufbau des Systems so geplant, dass die Feuchtigkeit des Rasens gemessen werden kann. Anschließend soll der Rasen bei Bedarf versorgt und gepflegt werden, sodass ein gesunder Rasen entsteht. Unser Fokus liegt darauf, Wasser und Dünger sparsam einzusetzen und das System einfach zu bedienen.
+In unserem Projekt erweitern wir einen Rasenmähroboter so, dass er nicht nur selbstständig mäht, sondern zusätzlich den Zustand des Rasens erfasst, um künftig die Bewässerung des Gartens zu steuern. Während der Fahrt nimmt der Roboter mit einer Kamera Bilder auf und wertet den Grünanteil des Rasens aus. Jeder Messwert soll per GPS einer genauen Position zugeordnet und gespeichert werden. Darauf aufbauend planen wir eine Karte, die zeigt, welche Bereiche zu trocken sind. Das Gießen übernimmt der Roboter nicht selbst: Speziell dafür vorgesehene Rasensprenkler sollen künftig von Mikrocontrollern angesteuert werden und die Information erhalten, wo gewässert werden soll. So wird nur dort gegossen, wo es nötig ist. Dadurch entsteht weniger manueller Aufwand und der Wasserverbrauch sinkt. Unser Fokus liegt auf einem wassersparenden und leicht bedienbaren System.
 
 ---
 
