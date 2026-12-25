@@ -50,8 +50,30 @@ Leaving exposed electronics out in the grass is a great way to destroy a project
 
 **Total time spent: 6 hours**
 
-# November 5: Pushing telemetry data to loramint.de dashboard
+# November 05: Pushing telemetry data to loramint.de dashboard
 
 Final stretch for the lawn care system! Connected the node to the `loramint.de` platform to visualize all the microclimate telemetry live. Wrote custom payload formatting scripts to translate raw LoRaWAN byte arrays into actual human-readable temperature, humidity, and soil metrics. Debugged some packet loss issues out in the yard. Seeing the actual live grass data plotting smoothly on the web dashboard made all the debugging hours totally worth it!
 
 **Total time spent: 5 hours**
+
+# November 25: Porting moisture tests & drafting the combined ESP32-S3 Arduino sketch
+
+Reviewed the classic ESP32 moisture test setup (ADC1 pins like `GPIO 34`, switched `VCC` on `GPIO 25` to reduce probe corrosion) and merged the camera, servo flap, white LED, moisture sensors, and Wi-Fi multipart upload into a single Arduino IDE sketch for the ESP32-S3.
+
+* Configured the sketch for `ESP32S3 Dev Module` with **OPI PSRAM** and **16 MB Flash**, using `PIXFORMAT_RGB565` at `FRAMESIZE_QVGA` (320 × 240) and `frame2jpg` instead of direct sensor JPEG output.
+* Added switched moisture sampling (`PIN_MOIST_VCC` on `GPIO 47`, `GPIO 1` and `GPIO 2` as ADC1 inputs), RGB565 average/green-share/ExG calculations, and LEDC PWM control for the servo flap (`GPIO 14`).
+* Scheduled the cycle around `10 min` moisture checks, `30 min` camera runs (close flap → `30 s` wait → white LED + discard frames → capture → `8 s` wait → open flap), and HTTP multipart upload to the Raspberry Pi server.
+
+# December 2026 (Pre-trial & hardware hardening — exact day logs not yet split in chat export)
+
+## Camera & color-pipeline cleanup
+
+Switched the firmware evaluation toward green share, **ExG**, and circular mean hue while ignoring dark pixels, and noted the white-balance tint (`Sonnig` / warm room light) plus red status LEDs on the soil modules causing color casts.
+
+## Flap mechanics, I2C bus, and pin boundaries
+
+Moved from the early EMAX servo prototype toward a DC gear motor with spool/counterweight, **L298N** (`IN1` `GPIO 14`, `IN2` `GPIO 21`, `ENA` `GPIO 42`), separate **LM2596** supply, and **PCF8574** limit switches (`0x20` on `GPIO 4`/`GPIO 5`), keeping camera (`4`–`13`, `15`–`18`), 1-bit SD (`38`–`40`), Octal-PSRAM (`35`–`37`), flash (`26`–`32`), USB (`19`–`20`), UART (`43`–`44`), and strapping pins off limits.
+
+## Pi dashboard, SD backup & pre-trial checklist
+
+Wired the station to the Flask/SQLite server (`http://192.168.0.199:8080`, CSV exports, dark mode) and queued the pre-two-week-trial fixes: moving sensor 2 from `GPIO 2` (`IO2` LED load) to `GPIO 3` (`SOIL2=3`), running the PCF8574 from `3V3` after checking pull-ups, verifying `.sent` SD backups, and confirming flap end-stop behavior.
