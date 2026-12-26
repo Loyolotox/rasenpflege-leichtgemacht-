@@ -69,6 +69,8 @@ Reviewed the classic ESP32 moisture test setup (ADC1 pins like `GPIO 34`, switch
 * Configured the sketch for `ESP32S3 Dev Module` with **OPI PSRAM** and **16 MB Flash**, using `PIXFORMAT_RGB565` at `FRAMESIZE_QVGA` (320 × 240) and `frame2jpg` instead of direct sensor JPEG output.
 * Added switched moisture sampling (`PIN_MOIST_VCC` on `GPIO 47`, `GPIO 1` and `GPIO 2` as ADC1 inputs), RGB565 average/green-share/ExG calculations, and LEDC PWM control for the servo flap (`GPIO 14`).
 * Scheduled the cycle around `10 min` moisture checks, `30 min` camera runs (close flap → `30 s` wait → white LED + discard frames → capture → `8 s` wait → open flap), and HTTP multipart upload to the Raspberry Pi server.
+  <img width="1600" height="1204" alt="WhatsApp Image 2026-12-26 at 00 50 57 (1)" src="https://github.com/user-attachments/assets/6f1965a6-5efe-4015-85ae-89ed939ee272" />
+
 
 # December 2026 (Pre-trial & hardware hardening — exact day logs not yet split in chat export)
 
@@ -79,7 +81,9 @@ Switched the firmware evaluation toward green share, **ExG**, and circular mean 
 ## Flap mechanics, I2C bus, and pin boundaries
 
 Moved from the early EMAX servo prototype toward a DC gear motor with spool/counterweight, **L298N** (`IN1` `GPIO 14`, `IN2` `GPIO 21`, `ENA` `GPIO 42`), separate **LM2596** supply, and **PCF8574** limit switches (`0x20` on `GPIO 4`/`GPIO 5`), keeping camera (`4`–`13`, `15`–`18`), 1-bit SD (`38`–`40`), Octal-PSRAM (`35`–`37`), flash (`26`–`32`), USB (`19`–`20`), UART (`43`–`44`), and strapping pins off limits.
+<img width="1600" height="1204" alt="WhatsApp Image 2026-12-26 at 00 50 57" src="https://github.com/user-attachments/assets/f9633de6-6036-441a-b09e-58efe542706e" />
 
 ## Pi dashboard, SD backup & pre-trial checklist
 
 Wired the station to the Flask/SQLite server (`http://192.168.0.199:8080`, CSV exports, dark mode) and queued the pre-two-week-trial fixes: moving sensor 2 from `GPIO 2` (`IO2` LED load) to `GPIO 3` (`SOIL2=3`), running the PCF8574 from `3V3` after checking pull-ups, verifying `.sent` SD backups, and confirming flap end-stop behavior.
+<img width="1600" height="1204" alt="WhatsApp Image 2026-12-26 at 00 50 57" src="https://github.com/user-attachments/assets/beed3b5c-81bd-4c7f-bed3-33137e389e3c" />
