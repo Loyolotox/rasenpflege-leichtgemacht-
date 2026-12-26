@@ -33,18 +33,22 @@ Soil temperature alone doesn't tell the whole story about grass health, so today
 # October 12: Moving away from Arduino & Pi to the ESP32
 
 Big realization today: an Arduino combined with a running Raspberry Pi server eats way too much power to be a practical, standalone garden node out in the yard. Switched the main brain over to an ESP32 because of its deep sleep features. Had to rewrite a massive chunk of the sensor acquisition code into MicroPython. Spent hours debugging deep sleep wake-up timers because the board refused to wake up properly when triggered by the sensor interrupts. Classic embedded dev pain , lol.
+<img width="1600" height="1204" alt="grafik" src="https://github.com/user-attachments/assets/b33b4bb3-ce03-4761-af99-072470b2dc95" />
+
 
 **Total time spent: 9 hours**
 
 # October 15: Upgrading to LoRaWAN with the LA66 module
 
 Wi-Fi coverage in the middle of the garden is absolute garbage, so local Wi-Fi was out of the question. Decided to jump straight to LoRaWAN using an LA66 module. Wired up ESP32 GPIO 17 (TX) to LA66 RX (Pin 11) and GPIO 16 (RX) to LA66 TX (Pin 10), plus 3V3 and GND power lines. Spent ages digging through obscure datasheets trying to figure out the right AT commands. Accidentally swapped RX and TX on the first try, meaning nothing transmitted at all for two hours until I noticed the mistake.Well, the problem in the end was simply that I’d wired it up wrong and hadn’t spotted it straight away; at first I thought it must be down to the COD, but I’d actually used pin 12 instead of pin 11 .
+<img width="1600" height="1204" alt="grafik" src="https://github.com/user-attachments/assets/872e42de-cc1e-48e3-bd5d-44921fc04770" />
 
 **Total time spent: 7 hours**
 
-# October 18: CAD design & 3D printing a weatherproof lawn case
+# October 18: 3D printing a weatherproof lawn case
 
 Leaving exposed electronics out in the grass is a great way to destroy a project instantly. Spent the day designing a custom weatherproof enclosure in CAD to safely house the ESP32, the LA66 module, the BME280 sensor, the IR sensor, and the battery pack. The first 3D print failed midway because the bed adhesion let go (pain). Second print worked, but stuffing all the wiring, antennas, and batteries inside without snapping any jumper wires felt like playing high-stakes, stressful Tetris.
+<img width="1600" height="900" alt="grafik" src="https://github.com/user-attachments/assets/453f72a5-1928-41f2-ad67-f4d83b509b03" />
 
 ![3D Printed Case](case.jpg)
 
@@ -53,6 +57,8 @@ Leaving exposed electronics out in the grass is a great way to destroy a project
 # November 05: Pushing telemetry data to loramint.de dashboard
 
 Final stretch for the lawn care system! Connected the node to the `loramint.de` platform to visualize all the microclimate telemetry live. Wrote custom payload formatting scripts to translate raw LoRaWAN byte arrays into actual human-readable temperature, humidity, and soil metrics. Debugged some packet loss issues out in the yard. Seeing the actual live grass data plotting smoothly on the web dashboard made all the debugging hours totally worth it!
+<img width="758" height="428" alt="Bildschirmfoto_2026-12-26_01-06-14" src="https://github.com/user-attachments/assets/cd290320-073f-4372-a0f8-0ce33169202b" />
+
 
 **Total time spent: 5 hours**
 
