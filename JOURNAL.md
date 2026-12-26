@@ -86,4 +86,5 @@ Moved from the early EMAX servo prototype toward a DC gear motor with spool/coun
 ## Pi dashboard, SD backup & pre-trial checklist
 
 Wired the station to the Flask/SQLite server (`http://192.168.0.199:8080`, CSV exports, dark mode) and queued the pre-two-week-trial fixes: moving sensor 2 from `GPIO 2` (`IO2` LED load) to `GPIO 3` (`SOIL2=3`), running the PCF8574 from `3V3` after checking pull-ups, verifying `.sent` SD backups, and confirming flap end-stop behavior.
-<img width="1600" height="1204" alt="WhatsApp Image 2026-12-26 at 00 50 57" src="https://github.com/user-attachments/assets/beed3b5c-81bd-4c7f-bed3-33137e389e3c" />
+<img width="1127" height="702" alt="Bildschirmfoto_2026-12-26_01-18-07" src="https://github.com/user-attachments/assets/a30598ee-27f7-41ff-a335-b130dd7d9a57" />
+<img width="1170" height="696" alt="Bildschirmfoto_2026-12-26_01-18-29" src="https://github.com/user-attachments/assets/e990df9d-4484-4673-9046-6992603e45d1" />
