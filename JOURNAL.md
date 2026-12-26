@@ -48,9 +48,10 @@ Wi-Fi coverage in the middle of the garden is absolute garbage, so local Wi-Fi w
 # October 18: 3D printing a weatherproof lawn case
 
 Leaving exposed electronics out in the grass is a great way to destroy a project instantly. Spent the day designing a custom weatherproof enclosure in CAD to safely house the ESP32, the LA66 module, the BME280 sensor, the IR sensor, and the battery pack. The first 3D print failed midway because the bed adhesion let go (pain). Second print worked, but stuffing all the wiring, antennas, and batteries inside without snapping any jumper wires felt like playing high-stakes, stressful Tetris.
+
 <img width="1600" height="900" alt="grafik" src="https://github.com/user-attachments/assets/453f72a5-1928-41f2-ad67-f4d83b509b03" />
 
-![3D Printed Case](case.jpg)
+
 
 **Total time spent: 6 hours**
 
